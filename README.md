@@ -1,5 +1,9 @@
 # Agentic search as noisy optimisation
 
+![An agent optimising a noisy validation score: its best validation score climbs while the true score of the returned solution stays flat; smoothing over similar solutions reduces the optimism of the reported score.](figures/hero.png)
+
+*Left: one search; the agent returns the node with the best validation score, which is 2.5 points above its test score. Right: mean over 20 searches per dataset; smoothing uses the configuration distance with a bandwidth tuned on other searches. The figure is built by `figures/make_hero.py`.*
+
 Data-science agents (AIDE, AIRA-dojo, MLE-STAR, ...) search a tree of programs: they draft solutions, edit the one with the best validation score, and return the best node. The validation score is noisy, so they optimise a noisy estimate of what they should improve. This repository is a small, fully reproducible experiment on three questions:
 
 1. **Noise or adaptivity?** How much of the gap between validation and test comes from evaluation noise, and how much from the search itself?
@@ -49,6 +53,7 @@ The traces are stored in `results/` (`*_nodes.csv.gz`: one row per node with par
 | `agent_search.py` | search space, draft and edit operators, greedy search, trace storage |
 | `smoothing.py` | the four distances, kernel smoothing, selection rules |
 | `agent_search_smoothing.ipynb` | analysis and figures |
+| `figures/make_hero.py` | the figure at the top of this page |
 
 ## References
 
